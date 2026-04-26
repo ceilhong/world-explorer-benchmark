@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Outputs (generated session data)
+outputs/
+outputs_*/
+
+# Data (too large for git)
+data/vln/images/
+data/vln/connectivity/
+*.wad
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude/Workbuddy local config
+.claude/
+.workbuddy/
+
+# Virtual environments
+venv/
+.venv/
+env/

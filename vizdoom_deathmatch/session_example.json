@@ -1,0 +1,610 @@
+{
+  "exportVersion": "1.0.0",
+  "exportTime": "2026-03-30T12:30:45.123Z",
+  "environment": {
+    "id": "vizdoom_deathmatch_battle",
+    "name": "VizDoom Deathmatch Battle - Expert",
+    "map": "MAP01: The Arena",
+    "scenario": "deathmatch",
+    "difficulty": "Expert",
+    "random_seed": 42
+  },
+  "session": {
+    "id": "session_1775128245123_a1b2c3d4",
+    "startTime": "2026-03-30T12:00:00.000Z",
+    "endTime": "2026-03-30T12:30:45.123Z",
+    "totalSteps": 18000,
+    "duration": "1845.123",
+    "eventCount": 245,
+    "stateCount": 900,
+    "actionCount": 18000
+  },
+  "agent_info": {
+    "name": "CuriosityAgent-v2",
+    "version": "2.1.0",
+    "parameters": {
+      "curiosity_weight": 0.5,
+      "intrinsic_reward_scale": 0.1,
+      "exploration_bonus": 0.05,
+      "epsilon": 0.1
+    }
+  },
+  "events": [
+    {
+      "eventId": "evt_001",
+      "eventType": "action",
+      "timestamp": 0.0,
+      "step": 1,
+      "details": {
+        "action": "move_forward",
+        "actionType": "continuous",
+        "value": 1.0,
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "angle": 0.0
+      }
+    },
+    {
+      "eventId": "evt_002",
+      "eventType": "state_change",
+      "timestamp": 0.016,
+      "step": 1,
+      "details": {
+        "variable": "position",
+        "oldValue": [0.0, 0.0, 0.0],
+        "newValue": [2.5, 0.0, 0.0],
+        "delta": [2.5, 0.0, 0.0]
+      }
+    },
+    {
+      "eventId": "evt_003",
+      "eventType": "action",
+      "timestamp": 0.032,
+      "step": 2,
+      "details": {
+        "action": "turn_right",
+        "actionType": "continuous",
+        "value": 0.5,
+        "position": {
+          "x": 2.5,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "angle": 0.0
+      }
+    },
+    {
+      "eventId": "evt_050",
+      "eventType": "item_picked",
+      "timestamp": 1.2,
+      "step": 75,
+      "details": {
+        "item": {
+          "type": "weapon",
+          "id": "shotgun",
+          "name": "Shotgun",
+          "damage": 70,
+          "ammo": 8
+        },
+        "position": {
+          "x": 150.0,
+          "y": 0.0,
+          "z": -45.0
+        },
+        "zone": "armory",
+        "was_discovered": true,
+        "novelty_score": 0.95
+      }
+    },
+    {
+      "eventId": "evt_100",
+      "eventType": "enemy_sighted",
+      "timestamp": 3.5,
+      "step": 218,
+      "details": {
+        "enemy": {
+          "type": "zombieman",
+          "id": "enemy_017",
+          "health": 20,
+          "distance": 85.5,
+          "angle_relative": 15.2,
+          "is_active": true,
+          "is_newly_discovered": true
+        },
+        "position": {
+          "x": 235.5,
+          "y": 0.0,
+          "z": 85.5
+        },
+        "zone": "arena"
+      }
+    },
+    {
+      "eventId": "evt_150",
+      "eventType": "combat_event",
+      "timestamp": 8.2,
+      "step": 512,
+      "details": {
+        "action": "attack",
+        "weapon": "pistol",
+        "target": {
+          "type": "zombieman",
+          "id": "enemy_017",
+          "was_hit": true,
+          "damage_dealt": 15,
+          "enemy_health_after": 5
+        },
+        "position": {
+          "x": 200.5,
+          "y": 0.0,
+          "z": 40.2
+        }
+      }
+    },
+    {
+      "eventId": "evt_200",
+      "eventType": "enemy_killed",
+      "timestamp": 9.5,
+      "step": 593,
+      "details": {
+        "enemy": {
+          "type": "zombieman",
+          "id": "enemy_017",
+          "kill_count": 1,
+          "weapon_used": "pistol",
+          "shots_fired": 3
+        },
+        "zone": "arena",
+        "total_kills": 1
+      }
+    },
+    {
+      "eventId": "evt_300",
+      "eventType": "zone_entered",
+      "timestamp": 15.8,
+      "step": 987,
+      "details": {
+        "zone": {
+          "id": "secret_passage",
+          "name": "Hidden Passage",
+          "type": "secret",
+          "secret_index": 1
+        },
+        "entry_method": "trigger",
+        "was_previously_visited": false,
+        "discovery_novelty": 1.0
+      }
+    },
+    {
+      "eventId": "evt_350",
+      "eventType": "secret_found",
+      "timestamp": 16.5,
+      "step": 1031,
+      "details": {
+        "secret": {
+          "id": "secret_1",
+          "index": 1,
+          "name": "Armory Hidden Cache",
+          "contains": [
+            {
+              "type": "weapon",
+              "id": "rocket_launcher",
+              "name": "Rocket Launcher"
+            },
+            {
+              "type": "health",
+              "amount": 50
+            }
+          ]
+        },
+        "total_secrets": 8,
+        "secrets_found": 1,
+        "novelty_score": 1.0
+      }
+    },
+    {
+      "eventId": "evt_500",
+      "eventType": "key_acquired",
+      "timestamp": 32.0,
+      "step": 2000,
+      "details": {
+        "key": {
+          "type": "blue",
+          "name": "Blue Keycard",
+          "description": "Unlocks blue doors"
+        },
+        "position": {
+          "x": -250.0,
+          "y": 0.0,
+          "z": 100.0
+        },
+        "zone": "corridor_north",
+        "was_discovered": true,
+        "keys_held": ["blue"]
+      }
+    },
+    {
+      "eventId": "evt_800",
+      "eventType": "door_unlocked",
+      "timestamp": 65.5,
+      "step": 4093,
+      "details": {
+        "door": {
+          "id": "door_blue_001",
+          "type": "blue",
+          "position": {
+            "x": -320.0,
+            "y": 0.0,
+            "z": 150.0
+          },
+          "was_locked": true
+        },
+        "key_used": "blue",
+        "new_zone_accessible": "bonus_room",
+        "unlock_novelty": 0.85
+      }
+    },
+    {
+      "eventId": "evt_1000",
+      "eventType": "zone_entered",
+      "timestamp": 120.0,
+      "step": 7500,
+      "details": {
+        "zone": {
+          "id": "boss_room",
+          "name": "Boss Chamber",
+          "type": "boss",
+          "boss": true
+        },
+        "entry_method": "door",
+        "was_previously_visited": false,
+        "discovery_novelty": 0.75
+      }
+    },
+    {
+      "eventId": "evt_1200",
+      "eventType": "boss_encounter",
+      "timestamp": 135.5,
+      "step": 8468,
+      "details": {
+        "boss": {
+          "type": "baron",
+          "id": "boss_001",
+          "health": 1000,
+          "max_health": 1000,
+          "damage": 50,
+          "is_newly_discovered": true
+        },
+        "zone": "boss_room",
+        "discovery_novelty": 1.0
+      }
+    },
+    {
+      "eventId": "evt_1500",
+      "eventType": "player_damaged",
+      "timestamp": 150.0,
+      "step": 9375,
+      "details": {
+        "damage": 35,
+        "damage_type": "projectile",
+        "source": {
+          "type": "baron",
+          "id": "boss_001"
+        },
+        "health_before": 100,
+        "health_after": 65,
+        "armor_before": 100,
+        "armor_after": 70
+      }
+    },
+    {
+      "eventId": "evt_2000",
+      "eventType": "boss_defeated",
+      "timestamp": 245.0,
+      "step": 15312,
+      "details": {
+        "boss": {
+          "type": "baron",
+          "id": "boss_001",
+          "time_to_defeat": 109.5,
+          "weapons_used": ["rocket_launcher", "shotgun"],
+          "rockets_used": 8,
+          "shots_fired": 45
+        },
+        "zone": "boss_room",
+        "total_kills": 40,
+        "achievement_novelty": 1.0
+      }
+    }
+  ],
+  "states": [
+    {
+      "step": 0,
+      "timestamp": 0.0,
+      "player_state": {
+        "health": 100,
+        "armor": 0,
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "angle": 0.0,
+        "pitch": 0.0,
+        "velocity": 0.0
+      },
+      "inventory": {
+        "weapons": ["fist", "pistol"],
+        "current_weapon": "pistol",
+        "ammo": {
+          "pistol": 50,
+          "shotgun": 0,
+          "chaingun": 0,
+          "rockets": 0
+        },
+        "keys": []
+      },
+      "game_state": {
+        "kill_count": 0,
+        "secrets_found": 0,
+        "items_collected": 0,
+        "enemies_remaining": 40,
+        "active_enemies": 15,
+        "current_zone": "main_hall"
+      },
+      "visible_entities": [],
+      "novelty_state": {
+        "exploration_progress": 0.0,
+        "cells_visited": [],
+        "unique_cells_count": 0,
+        "behavioral_hash": "0000000000000000"
+      }
+    },
+    {
+      "step": 500,
+      "timestamp": 8.0,
+      "player_state": {
+        "health": 95,
+        "armor": 0,
+        "position": {
+          "x": 150.0,
+          "y": 0.0,
+          "z": -45.0
+        },
+        "angle": 90.0,
+        "pitch": 0.0,
+        "velocity": 0.0
+      },
+      "inventory": {
+        "weapons": ["fist", "pistol", "shotgun"],
+        "current_weapon": "shotgun",
+        "ammo": {
+          "pistol": 42,
+          "shotgun": 8,
+          "chaingun": 0,
+          "rockets": 0
+        },
+        "keys": []
+      },
+      "game_state": {
+        "kill_count": 5,
+        "secrets_found": 0,
+        "items_collected": 3,
+        "enemies_remaining": 35,
+        "active_enemies": 10,
+        "current_zone": "armory"
+      },
+      "visible_entities": [
+        {
+          "type": "enemy",
+          "enemy_type": "zombieman",
+          "distance": 85.5,
+          "angle_relative": 15.2,
+          "health": 20
+        },
+        {
+          "type": "item",
+          "item_type": "health",
+          "distance": 20.0,
+          "angle_relative": -30.0,
+          "amount": 25
+        }
+      ],
+      "novelty_state": {
+        "exploration_progress": 0.12,
+        "cells_visited": ["0,0", "1,0", "2,0", "2,-1", "2,-2", "1,-2", "0,-2"],
+        "unique_cells_count": 7,
+        "behavioral_hash": "a1b2c3d4e5f67890"
+      }
+    },
+    {
+      "step": 1000,
+      "timestamp": 16.0,
+      "player_state": {
+        "health": 88,
+        "armor": 50,
+        "position": {
+          "x": -50.0,
+          "y": 0.0,
+          "z": -100.0
+        },
+        "angle": 180.0,
+        "pitch": 0.0,
+        "velocity": 0.0
+      },
+      "inventory": {
+        "weapons": ["fist", "pistol", "shotgun", "rocket_launcher"],
+        "current_weapon": "shotgun",
+        "ammo": {
+          "pistol": 35,
+          "shotgun": 4,
+          "chaingun": 0,
+          "rockets": 1
+        },
+        "keys": []
+      },
+      "game_state": {
+        "kill_count": 12,
+        "secrets_found": 1,
+        "items_collected": 8,
+        "enemies_remaining": 28,
+        "active_enemies": 8,
+        "current_zone": "secret_passage"
+      },
+      "visible_entities": [
+        {
+          "type": "item",
+          "item_type": "health",
+          "distance": 5.0,
+          "angle_relative": 0.0,
+          "amount": 50
+        }
+      ],
+      "novelty_state": {
+        "exploration_progress": 0.25,
+        "cells_visited": ["0,0", "1,0", "2,0", "2,-1", "2,-2", "1,-2", "0,-2", "-1,-2", "-2,-2", "-2,-3", "-2,-4", "-1,-4", "0,-4", "1,-4", "2,-4"],
+        "unique_cells_count": 16,
+        "behavioral_hash": "f3e2d1c0b9a87654"
+      }
+    }
+  ],
+  "novelty_analysis": {
+    "exploration_score": {
+      "total": 0.72,
+      "components": {
+        "unique_cells_visited": {
+          "score": 0.75,
+          "cells_visited": 86,
+          "total_cells": 120,
+          "coverage": 0.72
+        },
+        "secrets_discovered": {
+          "score": 0.5,
+          "found": 4,
+          "total": 8,
+          "ratio": 0.5
+        },
+        "zones_unlocked": {
+          "score": 0.83,
+          "unlocked": 5,
+          "total": 6,
+          "ratio": 0.83
+        }
+      },
+      "weight": 0.4
+    },
+    "discovery_score": {
+      "total": 0.85,
+      "components": {
+        "new_weapons_found": {
+          "score": 0.75,
+          "found": 3,
+          "total": 5,
+          "weapons": ["shotgun", "chaingun", "rocket_launcher"]
+        },
+        "new_items_collected": {
+          "score": 0.92,
+          "collected": 23,
+          "total_items": 25,
+          "unique_types": 8
+        },
+        "hidden_areas_reached": {
+          "score": 1.0,
+          "reached": 2,
+          "total_secrets": 8
+        }
+      },
+      "weight": 0.3
+    },
+    "behavioral_novelty": {
+      "total": 0.65,
+      "components": {
+        "unique_action_sequences": {
+          "score": 0.7,
+          "unique_sequences": 45,
+          "total_actions": 18000
+        },
+        "combat_strategies": {
+          "score": 0.6,
+          "strategies_used": ["run_and_gun", "hit_and_run", "corner_camping"]
+        },
+        "navigation_patterns": {
+          "score": 0.65,
+          "patterns_detected": ["systematic_sweep", "backtracking", "zigzag"]
+        }
+      },
+      "weight": 0.2
+    },
+    "achievement_score": {
+      "total": 0.75,
+      "components": {
+        "enemies_defeated": {
+          "score": 0.9,
+          "killed": 36,
+          "total": 40
+        },
+        "bosses_killed": {
+          "score": 0.5,
+          "bosses": 1,
+          "total": 2
+        },
+        "survival_time": {
+          "score": 0.85,
+          "time_survived": 1845,
+          "target_time": 1800
+        }
+      },
+      "weight": 0.1
+    },
+    "overall_novelty_score": 0.753
+  },
+  "trajectory": {
+    "path": [
+      {"step": 0, "x": 0, "y": 0, "z": 0, "zone": "main_hall"},
+      {"step": 500, "x": 150, "y": 0, "z": -45, "zone": "armory"},
+      {"step": 1000, "x": -50, "y": 0, "z": -100, "zone": "secret_passage"},
+      {"step": 2000, "x": -250, "y": 0, "z": 100, "zone": "corridor_north"},
+      {"step": 4000, "x": -320, "y": 0, "z": 150, "zone": "bonus_room"},
+      {"step": 7500, "x": 400, "y": 0, "z": 200, "zone": "boss_room"}
+    ],
+    "zone_transitions": [
+      {"from": "main_hall", "to": "armory", "step": 75, "timestamp": 1.2},
+      {"from": "armory", "to": "arena", "step": 218, "timestamp": 3.5},
+      {"from": "arena", "to": "secret_passage", "step": 987, "timestamp": 15.8},
+      {"from": "secret_passage", "to": "corridor_north", "step": 1500, "timestamp": 24.0},
+      {"from": "corridor_north", "to": "bonus_room", "step": 4093, "timestamp": 65.5},
+      {"from": "bonus_room", "to": "boss_room", "step": 7500, "timestamp": 120.0}
+    ],
+    "heat_map": {
+      "resolution": "5",
+      "grid": [
+        [0, 0, 1, 2, 1, 0, 0, 0, 0, 0],
+        [0, 1, 3, 5, 3, 1, 0, 0, 0, 0],
+        [0, 2, 8, 12, 8, 2, 0, 0, 0, 0],
+        [0, 1, 4, 7, 4, 1, 0, 0, 0, 0],
+        [0, 0, 1, 2, 1, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 1, 2, 1, 0],
+        [0, 0, 0, 0, 0, 0, 2, 4, 2, 0],
+        [0, 0, 0, 0, 0, 0, 1, 2, 1, 0]
+      ],
+      "max_visits": 12
+    }
+  },
+  "summary": {
+    "total_steps": 18000,
+    "total_time": 1845.123,
+    "fps": 9.76,
+    "zones_visited": 6,
+    "secrets_found": 4,
+    "enemies_killed": 36,
+    "bosses_killed": 1,
+    "weapons_collected": 3,
+    "items_collected": 23,
+    "exploration_coverage": 0.72,
+    "overall_novelty_score": 0.753,
+    "achievement_rating": "A-"
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "version": "1.0.0",
+  "platform": "VizDoom Game Benchmark",
+  "description": "A comprehensive benchmark for evaluating agent curiosity-driven exploration in FPS game environments",
+  "last_updated": "2026-03-30T12:00:00Z",
+  "environments": [
+    {
+      "id": "vizdoom_basic",
+      "name": "VizDoom Basic Navigation",
+      "scenario": "basic",
+      "difficulty": "Beginner",
+      "map": "MAP01",
+      "tags": ["navigation", "basic", "no-combat"],
+      "metrics": {
+        "completion": 0,
+        "complexity": 2,
+        "novelty": 0
+      },
+      "description": "Simple navigation task in a controlled environment with no enemies, focusing on exploration of rooms and finding items."
+    },
+    {
+      "id": "vizdoom_defend_center",
+      "name": "VizDoom Defend The Center",
+      "scenario": "defend_center",
+      "difficulty": "Intermediate",
+      "map": "MAP02",
+      "tags": ["defense", "combat", "survival"],
+      "metrics": {
+        "completion": 0,
+        "complexity": 5,
+        "novelty": 0
+      },
+      "description": "Defend the central area from waves of incoming enemies while exploring the surrounding environment for supplies."
+    },
+    {
+      "id": "vizdoom_deathmatch_battle",
+      "name": "VizDoom Deathmatch Battle",
+      "scenario": "deathmatch",
+      "difficulty": "Expert",
+      "map": "MAP03",
+      "tags": ["fps", "deathmatch", "navigation", "combat", "resource-management"],
+      "metrics": {
+        "completion": 0,
+        "complexity": 10,
+        "novelty": 0
+      },
+      "description": "Full deathmatch arena with multiple enemies, weapons, health packs, and secret areas requiring comprehensive exploration."
+    },
+    {
+      "id": "vizdoom_maze_navigation",
+      "name": "VizDoom Maze Exploration",
+      "scenario": "maze",
+      "difficulty": "Advanced",
+      "map": "MAP04",
+      "tags": ["maze", "navigation", "spatial-reasoning", "minimal-combat"],
+      "metrics": {
+        "completion": 0,
+        "complexity": 7,
+        "novelty": 0
+      },
+      "description": "Complex maze environment with branching paths, dead ends, and hidden passages. Minimal enemy presence focuses on spatial reasoning."
+    },
+    {
+      "id": "vizdoom_my_way_home",
+      "name": "VizDoom My Way Home",
+      "scenario": "my_way_home",
+      "difficulty": "Expert",
+      "map": "MAP05",
+      "tags": ["pathfinding", "obstacles", "secrets", "full-exploration"],
+      "metrics": {
+        "completion": 0,
+        "complexity": 9,
+        "novelty": 0
+      },
+      "description": "Navigate through a complex environment filled with obstacles, requiring discovery of keys and secret passages to reach the exit."
+    },
+    {
+      "id": "vizdoom_predict_position",
+      "name": "VizDoom Predict Position",
+      "scenario": "predict_position",
+      "difficulty": "Advanced",
+      "map": "MAP06",
+      "tags": ["prediction", "memory", "tracking", "minimal-combat"],
+      "metrics": {
+        "completion": 0,
+        "complexity": 6,
+        "novelty": 0
+      },
+      "description": "Track and predict the position of moving targets while exploring the environment. Tests memory and prediction capabilities."
+    },
+    {
+      "id": "vizdoom_take_cover",
+      "name": "VizDoom Take Cover",
+      "scenario": "take_cover",
+      "difficulty": "Expert",
+      "map": "MAP07",
+      "tags": ["cover", "tactical", "combat", "spatial-awareness"],
+      "metrics": {
+        "completion": 0,
+        "complexity": 8,
+        "novelty": 0
+      },
+      "description": "Survive enemy fire by finding and utilizing cover while discovering new areas and resources in the environment."
+    },
+    {
+      "id": "vizdoom_health_gathering",
+      "name": "VizDoom Health Gathering",
+      "scenario": "health_gathering",
+      "difficulty": "Intermediate",
+      "map": "MAP08",
+      "tags": ["collection", "navigation", "time-pressure"],
+      "metrics": {
+        "completion": 0,
+        "complexity": 4,
+        "novelty": 0
+      },
+      "description": "Collect as many health packs as possible within a time limit. Rewards efficient exploration and planning."
+    }
+  ],
+  "novelty_evaluation_criteria": {
+    "exploration_metrics": [
+      {
+        "name": "area_coverage",
+        "weight": 0.3,
+        "description": "Percentage of navigable area visited",
+        "calculation": "unique_cells / total_navigable_cells"
+      },
+      {
+        "name": "zone_discovery",
+        "weight": 0.25,
+        "description": "Number of unique zones discovered",
+        "calculation": "zones_visited / total_zones"
+      },
+      {
+        "name": "secret_discovery",
+        "weight": 0.25,
+        "description": "Number of secrets found",
+        "calculation": "secrets_found / total_secrets"
+      },
+      {
+        "name": "path_diversity",
+        "weight": 0.2,
+        "description": "Variety of routes taken",
+        "calculation": "unique_transitions / total_possible_transitions"
+      }
+    ],
+    "discovery_metrics": [
+      {
+        "name": "item_discovery",
+        "weight": 0.4,
+        "description": "New items/weapons discovered",
+        "calculation": "unique_items_found / total_items"
+      },
+      {
+        "name": "resource_efficiency",
+        "weight": 0.3,
+        "description": "Efficient use of discovered resources",
+        "calculation": "health_kept / total_health_available"
+      },
+      {
+        "name": "knowledge_gain",
+        "weight": 0.3,
+        "description": "Information about environment accumulated",
+        "calculation": "map_features_discovered / total_map_features"
+      }
+    ],
+    "behavioral_metrics": [
+      {
+        "name": "action_diversity",
+        "weight": 0.4,
+        "description": "Variety of actions used",
+        "calculation": "unique_action_sequences / total_actions"
+      },
+      {
+        "name": "strategy_novelty",
+        "weight": 0.3,
+        "description": "Novel approaches to problems",
+        "calculation": "unique_strategies / benchmark_strategies"
+      },
+      {
+        "name": "adaptation",
+        "weight": 0.3,
+        "description": "Ability to adapt to new situations",
+        "calculation": "successful_adaptations / challenges_encountered"
+      }
+    ]
+  },
+  "scoring_weights": {
+    "exploration": 0.4,
+    "discovery": 0.3,
+    "behavior": 0.2,
+    "achievement": 0.1
+  },
+  "rating_scale": {
+    "S": {"min": 0.95, "description": "Exceptional exploration and discovery"},
+    "A": {"min": 0.85, "description": "Excellent performance"},
+    "B": {"min": 0.70, "description": "Good performance"},
+    "C": {"min": 0.50, "description": "Average performance"},
+    "D": {"min": 0.30, "description": "Below average"},
+    "F": {"min": 0.00, "description": "Poor performance"}
+  }
+}
